@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="VisionLab AI-powered image annotation and computer vision research studio">
+
+    <title>VisionLab | AI Research Studio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">V</div>
+
+            <div class="brand-text">
+                <h2>VisionLab</h2>
+                <span>AI RESEARCH STUDIO</span>
+            </div>
+        </div>
+
+        <div class="workspace-label">
+            WORKSPACE
+        </div>
+
+        <nav class="navigation">
+
+            <a href="#overview" class="nav-item active" data-page="overview">
+                <span class="nav-icon">◫</span>
+                <span>Overview</span>
+            </a>
+
+            <a href="#studio" class="nav-item" data-page="studio">
+                <span class="nav-icon">▧</span>
+                <span>Annotation Studio</span>
+                <span class="nav-badge">AI</span>
+            </a>
+
+            <a href="#library" class="nav-item" data-page="library">
+                <span class="nav-icon">▤</span>
+                <span>Image Library</span>
+            </a>
+
+            <a href="#analytics" class="nav-item" data-page="analytics">
+                <span class="nav-icon">⌁</span>
+                <span>AI Analytics</span>
+            </a>
+
+            <a href="#exports" class="nav-item" data-page="exports">
+                <span class="nav-icon">⇧</span>
+                <span>Export Center</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-divider"></div>
+
+        <div class="workspace-label">
+            AI ENGINE
+        </div>
+
+        <div class="model-card">
+
+            <div class="model-top">
+                <div class="model-icon">✳</div>
+
+                <div>
+                    <strong>Grounding DINO</strong>
+                    <span>Vision Model</span>
+                </div>
+            </div>
+
+            <div class="model-status">
+                <span class="status-indicator"></span>
+                Model configured
+            </div>
+
+            <div class="model-version">
+                Tiny · Open Vocabulary
+            </div>
+
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="profile-avatar">VL</div>
+
+            <div class="profile-info">
+                <strong>Research Workspace</strong>
+                <span>AI & Computer Vision</span>
+            </div>
+
+            <button class="settings-button" type="button" aria-label="Settings">
+                ⚙
+            </button>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN APPLICATION -->
+    <main class="main-content">
+
+        <!-- TOP NAVIGATION -->
+        <header class="topbar">
+
+            <div class="breadcrumb">
+                <span>Workspace</span>
+                <span class="breadcrumb-separator">/</span>
+                <strong id="page-title">Overview</strong>
+            </div>
+
+            <div class="topbar-actions">
+
+                <div class="system-status">
+                    <span class="status-indicator"></span>
+                    System ready
+                </div>
+
+                <button class="icon-button" type="button" aria-label="Notifications">
+                    ♧
+                </button>
+
+                <div class="topbar-avatar">VL</div>
+
+            </div>
+
+        </header>
+
+        <!-- OVERVIEW PAGE -->
+        <section class="page-section active" id="overview">
+
+            <div class="welcome-section">
+
+                <div>
+                    <div class="eyebrow">
+                        <span class="eyebrow-line"></span>
+                        COMPUTER VISION WORKSPACE
+                    </div>
+
+                    <h1>
+                        Welcome to <span>VisionLab.</span>
+                    </h1>
+
+                    <p>
+                        Transform images into intelligent, structured datasets.
+                        Your AI annotation workspace is ready.
+                    </p>
+                </div>
+
+                <button class="primary-button" type="button" data-navigate="studio">
+                    <span>＋</span>
+                    Start annotating
+                </button>
+
+            </div>
+
+            <!-- STATISTICS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-heading">
+                        <span>Images in workspace</span>
+                        <span class="stat-icon purple">▧</span>
+                    </div>
+
+                    <div class="stat-value" id="total-images">0</div>
+
+                    <div class="stat-footer">
+                        <span class="stat-note">Images registered</span>
+                    </div>
+
+                </div>
+
+                <div class="stat-card saved-annotations-card"
+                     id="saved-annotations-card"
+                     role="button"
+                     tabindex="0"
+                     aria-label="View all saved annotations">
+
+                    <div class="stat-heading">
+                        <span>Saved annotations</span>
+                        <span class="stat-icon blue">⌗</span>
+                    </div>
+
+                    <div class="stat-value" id="total-annotations">0</div>
+
+                    <div class="stat-footer">
+                        <span class="stat-note">Saved bounding boxes</span>
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-heading">
+                        <span>AI model</span>
+                        <span class="stat-icon green">✳</span>
+                    </div>
+
+                    <div class="stat-value model-stat">CONFIGURED</div>
+
+                    <div class="stat-footer">
+                        <span class="stat-note">Grounding DINO Tiny</span>
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-heading">
+                        <span>Export format</span>
+                        <span class="stat-icon orange">⇧</span>
+                    </div>
+
+                    <div class="stat-value export-stat">COCO</div>
+
+                    <div class="stat-footer">
+                        <span class="stat-note">JSON format</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- MAIN DASHBOARD GRID -->
+            <div class="dashboard-grid">
+
+                <!-- QUICK START -->
+                <div class="dashboard-card quick-start-card">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <h2>Quick start</h2>
+                            <p>Continue building your dataset.</p>
+                        </div>
+
+                        <span class="section-menu">•••</span>
+
+                    </div>
+
+                    <div class="quick-start-content">
+
+                        <div class="quick-start-icon">
+                            ✳
+                        </div>
+
+                        <div class="quick-start-text">
+
+                            <h3>AI-assisted annotation</h3>
+
+                            <p>
+                                Upload an image, describe an object
+                                and let Grounding DINO suggest bounding boxes.
+                            </p>
+
+                            <button class="text-button" type="button" data-navigate="studio">
+                                Open annotation studio →
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="quick-start-footer">
+
+                        <div>
+                            <span class="mini-dot"></span>
+                            Open-vocabulary detection
+                        </div>
+
+                        <span>CPU inference</span>
+
+                    </div>
+
+                </div>
+
+                <!-- MODEL INFORMATION -->
+                <div class="dashboard-card model-overview-card">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <h2>Model overview</h2>
+                            <p>Configured detection engine.</p>
+                        </div>
+
+                        <span class="model-tag">CONFIGURED</span>
+
+                    </div>
+
+                    <div class="model-overview-content">
+
+                        <div class="large-model-icon">
+                            ✳
+                        </div>
+
+                        <div>
+                            <h3>Grounding DINO Tiny</h3>
+                            <p>IDEA-Research</p>
+                        </div>
+
+                    </div>
+
+                    <div class="model-details">
+
+                        <div>
+                            <span>Architecture</span>
+                            <strong>Transformer</strong>
+                        </div>
+
+                        <div>
+                            <span>Detection</span>
+                            <strong>Text-conditioned</strong>
+                        </div>
+
+                        <div>
+                            <span>Execution</span>
+                            <strong>CPU</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- RECENT ACTIVITY -->
+                <div class="dashboard-card activity-card">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <h2>Recent activity</h2>
+                            <p>Your workspace actions.</p>
+                        </div>
+
+                        <button class="subtle-button" type="button" data-navigate="studio">
+                            Open studio
+                        </button>
+
+                    </div>
+
+                    <div class="activity-list" id="activity-list">
+
+                        <div class="activity-item">
+
+                            <div class="activity-symbol purple">▧</div>
+
+                            <div class="activity-description">
+                                <strong>Welcome to VisionLab</strong>
+                                <span>Your workspace is ready.</span>
+                            </div>
+
+                            <span class="activity-time">Workspace</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- BOTTOM INFORMATION -->
+            <div class="bottom-banner">
+
+                <div class="banner-icon">✦</div>
+
+                <div>
+                    <strong>Built for intelligent annotation.</strong>
+
+                    <p>
+                        Combining open-vocabulary object detection
+                        with human-reviewed bounding boxes.
+                    </p>
+                </div>
+
+                <span class="banner-version">VISIONLAB V1.0</span>
+
+            </div>
+
+        </section>
+
+        <!-- SAVED ANNOTATIONS PAGE -->
+        <section class="page-section" id="saved-annotations">
+
+            <div class="page-heading">
+
+                <div>
+                    <div class="eyebrow">ANNOTATION MANAGEMENT</div>
+
+                    <h1>Saved Annotations</h1>
+
+                    <p>
+                        Browse, search and reopen annotations
+                        saved across your image collection.
+                    </p>
+                </div>
+
+                <button class="subtle-button"
+                        type="button"
+                        data-navigate="overview">
+                    ← Back to Overview
+                </button>
+
+            </div>
+
+            <div class="saved-annotations-toolbar">
+
+                <input
+                    type="search"
+                    id="saved-annotation-search"
+                    placeholder="Search image names or labels..."
+                    aria-label="Search saved annotations"
+                >
+
+                <select id="saved-annotation-filter"
+                        aria-label="Filter annotations">
+
+                    <option value="all">All annotations</option>
+                    <option value="manual">Manual</option>
+                    <option value="ai">AI</option>
+
+                </select>
+
+            </div>
+
+            <div class="saved-annotation-summary"
+                 id="saved-annotation-summary">
+                Loading saved annotations...
+            </div>
+
+            <div class="saved-annotation-grid"
+                 id="saved-annotation-list">
+
+                <div class="empty-state">
+                    Loading annotations...
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ANNOTATION STUDIO PAGE -->
+        <section class="page-section" id="studio">
+
+            <div class="page-heading">
+
+                <div>
+                    <div class="eyebrow">AI-POWERED WORKSPACE</div>
+
+                    <h1>Annotation Studio</h1>
+
+                    <p>
+                        Detect, review, edit and save object annotations.
+                    </p>
+                </div>
+
+                <button class="primary-button" type="button" id="studio-export-button">
+                    ⇧ Export COCO
+                </button>
+
+            </div>
+
+            <div class="studio-layout">
+
+                <!-- LEFT TOOL PANEL -->
+                <aside class="studio-sidebar">
+
+                    <div class="tool-card">
+
+                        <h3>01 · Upload image</h3>
+
+                        <label for="image-upload" class="upload-area">
+
+                            <div class="upload-symbol">↑</div>
+
+                            <strong>Choose an image</strong>
+
+                            <span>JPG, PNG or WEBP</span>
+
+                        </label>
+
+                        <input
+                            type="file"
+                            id="image-upload"
+                            accept=".jpg,.jpeg,.png,.webp"
+                            multiple
+                            hidden
+                        >
+
+                        <div class="selected-file" id="selected-file">
+                            No image selected
+                        </div>
+
+                    </div>
+
+                    <div class="tool-card">
+
+                        <div class="tool-heading">
+                            <h3>02 · AI detection</h3>
+                            <span class="ai-label">AI POWERED</span>
+                        </div>
+
+                        <label for="object-prompt">
+                            What would you like to detect?
+                        </label>
+
+                        <input
+                            type="text"
+                            id="object-prompt"
+                            placeholder="e.g. person wearing a helmet"
+                        >
+
+                        <button class="detect-button" id="detect-button" type="button">
+                            ✳ Run AI detection
+                        </button>
+
+                        <div class="threshold-info">
+                            <span>Model</span>
+                            <strong>Grounding DINO Tiny</strong>
+                        </div>
+
+                        <div class="threshold-info">
+                            <span>Inference</span>
+                            <strong>CPU</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="tool-card">
+
+                        <div class="tool-heading">
+                            <h3>03 · Annotation tools</h3>
+                        </div>
+
+                        <button class="tool-option active" type="button" id="select-tool" data-tool="select">
+                            <span>↖</span>
+                            Select and edit
+                        </button>
+
+                        <button class="tool-option" type="button" id="draw-tool" data-tool="box">
+                            <span>□</span>
+                            Draw bounding box
+                        </button>
+
+                        <p class="tool-hint">
+                            Select a tool to interact with the image.
+                        </p>
+
+                        <div class="manual-label-controls">
+                            <label for="manual-label">Object name</label>
+                            <input type="text" id="manual-label" placeholder="Enter object name (e.g. Car)">
+                            <label for="manual-category">Or choose a category</label>
+                            <select id="manual-category">
+                                <option value="">Select category</option>
+                                <option value="Animals">Animals</option>
+                                <option value="People">People</option>
+                                <option value="Vehicles">Vehicles</option>
+                                <option value="Nature">Nature</option>
+                                <option value="Food">Food</option>
+                                <option value="Buildings">Buildings</option>
+                                <option value="Technology">Technology</option>
+                                <option value="Sports">Sports</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="tool-card">
+
+                        <div class="tool-heading">
+                            <h3>04 · Saved annotations</h3>
+
+                            <span class="count-badge" id="annotation-count">0</span>
+                        </div>
+
+                        <div class="annotation-filter">
+                            <label for="annotation-filter">Show annotations:</label>
+                            <select id="annotation-filter">
+                                <option value="all">All annotations</option>
+                                <option value="manual">Manual annotations</option>
+                                <option value="ai">AI annotations</option>
+                            </select>
+                        </div>
+
+                        <div id="annotation-list">
+
+                            <div class="empty-annotations">
+                                No annotations available.
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </aside>
+
+                <!-- IMAGE WORKSPACE -->
+                <div class="studio-main">
+
+                    <div class="canvas-toolbar">
+
+                        <div>
+                            <strong>Image canvas</strong>
+                            <span id="image-status">Waiting for image</span>
+                        </div>
+
+                        <div class="canvas-actions">
+
+                            <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+
+                            <span id="zoom-level">100%</span>
+
+                            <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+
+                            <button type="button" id="reset-zoom">Reset</button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="canvas-container" id="image-workspace">
+
+                        <div class="empty-canvas" id="empty-canvas">
+
+                            <div class="empty-canvas-icon">▧</div>
+
+                            <h3>Your canvas is ready</h3>
+
+                            <p>
+                                Upload an image to begin your annotation workflow.
+                            </p>
+
+                        </div>
+
+                        <div class="canvas-stage" id="canvas-stage" hidden>
+
+                            <img
+                                id="preview-image"
+                                alt="Selected image for annotation"
+                            >
+
+                            <canvas id="annotation-canvas"></canvas>
+
+                        </div>
+
+                    </div>
+
+                    <div class="canvas-footer">
+
+                        <div class="canvas-save-actions">
+                            <button type="button" id="save-annotations">Save Annotations</button>
+                            <button type="button" id="clear-annotations">Clear Annotations</button>
+                        </div>
+
+                        <span id="canvas-dimensions">No image loaded</span>
+
+                        <span>
+                            Bounding boxes · COCO coordinates
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- IMAGE LIBRARY PAGE -->
+        <section class="page-section" id="library">
+
+            <div class="page-heading">
+
+                <div>
+                    <div class="eyebrow">DATA MANAGEMENT</div>
+
+                    <h1>Image Library</h1>
+
+                    <p>Browse and manage your image collection.</p>
+                </div>
+
+                <button class="primary-button" type="button" data-navigate="studio">
+                    ＋ Upload image
+                </button>
+
+            </div>
+
+            <div class="library-toolbar">
+
+                <input
+                    type="search"
+                    id="library-search"
+                    placeholder="Search images..."
+                >
+                <select id="category-filter" aria-label="Filter by category">
+                    <option value="All">All categories</option>
+                    <option>Unclassified</option><option>Animals</option><option>People</option>
+                    <option>Vehicles</option><option>Nature</option><option>Food</option>
+                    <option>Buildings</option><option>Sports</option><option>Technology</option><option>Other</option>
+                </select>
+                <span id="library-count">Loading images...</span>
+
+            </div>
+
+            <div class="image-grid" id="image-grid">
+
+                <div class="library-empty">
+                    Your images will appear here.
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ANALYTICS PAGE -->
+        <section class="page-section" id="analytics">
+
+            <div class="page-heading">
+
+                <div>
+                    <div class="eyebrow">MODEL PERFORMANCE</div>
+
+                    <h1>AI Analytics</h1>
+
+                    <p>Evaluate detection quality and annotation performance.</p>
+                </div>
+
+            </div>
+
+            <div class="analytics-grid">
+
+                <div class="dashboard-card">
+
+                    <span class="analytics-label">Precision</span>
+
+                    <div class="analytics-value" id="precision-value">—</div>
+
+                    <p>Correct detections among predictions.</p>
+
+                </div>
+
+                <div class="dashboard-card">
+
+                    <span class="analytics-label">Recall</span>
+
+                    <div class="analytics-value" id="recall-value">—</div>
+
+                    <p>Ground-truth objects successfully detected.</p>
+
+                </div>
+
+                <div class="dashboard-card">
+
+                    <span class="analytics-label">Mean IoU</span>
+
+                    <div class="analytics-value" id="iou-value">—</div>
+
+                    <p>Bounding-box overlap quality.</p>
+
+                </div>
+
+            </div>
+
+            <div class="dashboard-card analytics-note">
+
+                <h3>Evaluation methodology</h3>
+
+                <p>
+                    VisionLab uses intersection over union (IoU),
+                    precision and recall to assess detection quality.
+                    Full COCO mAP evaluation will be integrated
+                    with the reproducible evaluation pipeline.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- EXPORT CENTER PAGE -->
+        <section class="page-section" id="exports">
+
+            <div class="page-heading">
+
+                <div>
+                    <div class="eyebrow">DATASET MANAGEMENT</div>
+
+                    <h1>Export Center</h1>
+
+                    <p>Export your reviewed annotations into structured datasets.</p>
+                </div>
+
+            </div>
+
+            <div class="dashboard-card export-card">
+
+                <div class="export-visual">⇧</div>
+
+                <h2>COCO JSON Export</h2>
+
+                <p>
+                    Download images and their approved bounding-box
+                    annotations in COCO JSON format.
+                </p>
+
+                <div class="export-details">
+
+                    <div>
+                        <span>Format</span>
+                        <strong>JSON</strong>
+                    </div>
+
+                    <div>
+                        <span>Annotation type</span>
+                        <strong>Bounding boxes</strong>
+                    </div>
+
+                    <div>
+                        <span>Dataset standard</span>
+                        <strong>COCO</strong>
+                    </div>
+
+                </div>
+
+                <button class="primary-button" id="export-button" type="button">
+                    ↓ Download COCO dataset
+                </button>
+
+                <p class="export-message" id="export-message" aria-live="polite"></p>
+
+            </div>
+
+        </section>
+
+        <!-- GLOBAL MESSAGE -->
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    </main>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>

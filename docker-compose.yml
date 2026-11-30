@@ -1,0 +1,19 @@
+services:
+  visionlab:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: visionlab
+
+    ports:
+      - "8000:8000"
+
+    volumes:
+      - ./data:/app/data
+      - visionlab_models:/app/model_cache
+
+    restart: unless-stopped
+
+volumes:
+  visionlab_models:

@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+
+# Databases and backups
+*.db
+*.sqlite
+*.sqlite3
+database_backups/
+backups/
+
+# Uploaded files and datasets
+data/database/
+data/uploads/
+data/dataset/
+data/external_datasets/
+dataset_backup_before_replacement_*/
+backup_before_dataset_replacement/
+new_high_quality_dataset/
+replacement_staging/
+
+# Logs
+*.log
+
+# Temporary files
+*.zip
+.DS_Store
+
+# Old backup files
+app/*_backup.py
+app/*_before_*.py
+app/backup.ipynb
+
+# Frontend backup files
+frontend/*.backup*
+frontend/*_backup.js
+frontend/*_before_*.js
+frontend/*_before_*.html
+
+# Temporary reports
+visionlab_server.log
+low_resolution_report.csv
